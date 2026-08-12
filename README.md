@@ -1,66 +1,157 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🍔 Kantin Ida Farida - Sistem Pemesanan Makanan & POS Online
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem pemesanan makanan berbasis web (Web-Based Food Ordering & Point-of-Sale System) yang dirancang khusus untuk operasional Kantin Ida Farida. Sistem ini memadukan kemudahan pemesanan mandiri oleh pelanggan (secara online) dengan panel manajemen admin dan fitur POS (Point of Sale) untuk transaksi offline di kasir.
 
-## About Laravel
+Aplikasi ini dibangun menggunakan framework modern **Laravel 11**, database **MySQL**, dan integrasi peta interaktif **Leaflet** serta payment gateway **Duitku** untuk memudahkan transaksi nontunai (QRIS & Virtual Account).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🌟 Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 1. Panel Pelanggan (Customer Facing)
+*   **Katalog Menu Interaktif**: Menampilkan menu makanan, minuman, dan snack dengan pencarian instan dan filter kategori.
+*   **Peta Pengiriman Leaflet**: Penentuan lokasi pengantaran menggunakan peta interaktif dengan penanda (marker) seret-lepas (drag-and-drop).
+*   **Kalkulasi Ongkir & Jarak Otomatis**: Sistem secara otomatis menghitung jarak dari koordinat kantin dan menetapkan ongkos kirim sesuai batas radius maksimal (2 km).
+*   **Integrasi Pembayaran Nontunai**: Pembayaran digital aman menggunakan QRIS dan Virtual Account yang didukung oleh **Duitku Payment Gateway**.
+*   **Pelacakan Pesanan Real-Time**: Status pesanan dapat dipantau dari dapur hingga diantar ke lokasi (`Dibuat` ➔ `Diantar` ➔ `Sampai` ➔ `Selesai`).
+*   **Invoice Digital**: Halaman cetak invoice otomatis bertuliskan status pembayaran "LUNAS" (watermark) setelah pembayaran diverifikasi oleh webhook Duitku.
+*   **Mode Gelap/Terang (Dark/Light Mode)**: Desain UI modern dengan dukungan tema yang nyaman untuk mata.
+*   **Widget Chat Support**: Membantu memfasilitasi komunikasi cepat pelanggan dengan layanan kantin.
 
-## Learning Laravel
+### 2. Panel Admin & Kasir (POS)
+*   **Dashboard Statistik**: Grafik ringkas tentang total pesanan masuk, akumulasi pendapatan (Rupiah), serta total pelanggan terdaftar.
+*   **Point of Sale (POS) Kasir**: Fitur kasir fisik offline yang memudahkan admin memasukkan pesanan pelanggan walk-in secara langsung ke dalam sistem dengan pengurangan stok otomatis.
+*   **Manajemen Menu**: Modul CRUD lengkap untuk mengelola menu, mengedit harga, menyesuaikan stok, dan mengunggah gambar menu.
+*   **Manajemen Status Pesanan**: Kemudahan mengupdate status pesanan (proses masak, pengiriman, hingga selesai).
+*   **Manajemen Pengguna**: Mengelola akses administrator (promosi/demosi status admin) dan menghapus akun pengguna.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 🛠️ Teknologi yang Digunakan
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+*   **Backend Framework**: [Laravel 11](https://laravel.com/) (PHP ^8.2)
+*   **Frontend**: Vanilla HTML5, CSS Variables (Custom Modern UI, Glassmorphism, animations), & Javascript (ES6)
+*   **Asset Bundler**: [Vite](https://vitejs.dev/)
+*   **Peta & Geopolygon**: [Leaflet.js](https://leafletjs.com/) (OpenStreetMap API)
+*   **Payment Gateway**: [Duitku API V2](https://www.duitku.com/)
+*   **Database**: MySQL / MariaDB
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 📋 Persyaratan Sistem
 
-### Premium Partners
+Untuk menjalankan proyek ini di lingkungan lokal Anda, pastikan telah memenuhi persyaratan berikut:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+*   **PHP**: Versi 8.2 atau lebih tinggi
+*   **Database**: MySQL 8.0+ atau MariaDB 10.4+
+*   **Composer**: Versi 2.0+
+*   **Node.js & NPM**: Node 18.x atau lebih tinggi
+*   **Web Browser**: Chrome, Firefox, Safari, atau Edge versi terbaru
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🚀 Langkah-langkah Instalasi Lokal
 
-## Code of Conduct
+Ikuti langkah-langkah di bawah ini untuk menjalankan aplikasi di komputer lokal Anda:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1.  **Clone atau Unduh Proyek**:
+    ```bash
+    git clone https://github.com/username/kantin-ida-farida.git
+    cd kantin-ida-farida
+    ```
 
-## Security Vulnerabilities
+2.  **Instalasi Dependensi PHP & Javascript**:
+    ```bash
+    composer install
+    npm install
+    ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+3.  **Salin File Konfigurasi Lingkungan (`.env`)**:
+    ```bash
+    cp .env.example .env
+    ```
 
-## License
+4.  **Generate Application Key**:
+    ```bash
+    php artisan key:generate
+    ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+5.  **Konfigurasi Database & Environment**:
+    Buka file `.env` di text editor pilihan Anda dan sesuaikan konfigurasi koneksi database serta variabel penting lainnya. (Lihat petunjuk konfigurasi aman di bawah).
+
+6.  **Jalankan Migrasi & Database Seeder**:
+    Perintah ini akan membuat semua tabel database yang diperlukan sekaligus mengisi data menu default dan akun demo.
+    ```bash
+    php artisan migrate --seed
+    ```
+
+7.  **Menjalankan Server Lokal**:
+    Jalankan server Laravel dan compiler frontend Vite secara paralel:
+    ```bash
+    # Di terminal 1:
+    php artisan serve
+
+    # Di terminal 2:
+    npm run dev
+    ```
+    Aplikasi Anda sekarang dapat diakses secara lokal di [http://127.0.0.1:8000](http://127.0.0.1:8000).
+
+---
+
+## 🔐 Panduan Konfigurasi Lingkungan (`.env`)
+
+> [!WARNING]
+> Jangan pernah memasukkan file `.env` asli Anda ke dalam repositori publik (GitHub). Pastikan file `.env` terdaftar di `.gitignore` agar kredensial sensitif Anda tidak bocor ke publik.
+
+Berikut adalah struktur variabel konfigurasi di dalam file `.env` beserta petunjuk pengisiannya yang aman:
+
+### 1. Konfigurasi Aplikasi & Database Dasar
+```env
+APP_NAME=KantinFarida
+APP_ENV=local                  # Ubah ke 'production' saat dideploy di live server
+APP_DEBUG=true                 # Ubah ke 'false' di lingkungan produksi untuk keamanan
+APP_URL=http://127.0.0.1:8000  # Sesuaikan dengan domain / URL live server Anda
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=kantinfarida_db
+DB_USERNAME=your_db_username   # Contoh: root
+DB_PASSWORD=your_db_password   # Masukkan password database Anda (kosongkan jika bawaan XAMPP)
+```
+
+### 2. Konfigurasi Lokasi Kantin & Ongkir
+Pengaturan koordinat dan nama kantin untuk kalkulasi peta Leaflet:
+```env
+CANTEEN_NAME="Kantin Ibu Ida"
+CANTEEN_LATITUDE=-6.168417       # Koordinat lintang lokasi kantin utama
+CANTEEN_LONGITUDE=106.834167     # Koordinat bujur lokasi kantin utama
+CANTEEN_MAX_DELIVERY_KM=2        # Radius maksimal pengantaran (km)
+```
+
+### 3. Konfigurasi Integrasi Duitku (Sensitif)
+Bagian ini mengatur koneksi dengan layanan payment gateway. **Ganti nilai-nilai di bawah dengan kredensial asli Anda saat di-deploy**:
+```env
+DUITKU_MERCHANT_CODE=DSXXXXX     # Dapatkan Kode Merchant dari Dashboard Portal Merchant Duitku
+DUITKU_API_KEY=your_api_key_here  # Dapatkan API Key unik dari Portal Duitku
+DUITKU_ENV=sandbox               # Gunakan 'sandbox' untuk testing, atau 'production' untuk live payment
+DUITKU_CALLBACK_URL=http://domain-anda.com/callback # Endpoint webhook Duitku untuk memproses transaksi sukses
+DUITKU_RETURN_URL=http://domain-anda.com/           # Halaman tujuan pengguna setelah pembayaran sukses
+```
+
+---
+
+## 👥 Akun Akses Demo (Default Seeds)
+
+Jika Anda menjalankan migrasi database beserta seeder (`php artisan migrate --seed`), Anda dapat masuk menggunakan akun demo bawaan berikut:
+
+| Peran (Role) | Alamat Email | Kata Sandi (Password) |
+|---|---|---|
+| **Administrator** | `admin@ibuida.com` | `password` |
+| **Pelanggan Umum** | `user@test.com` | `password` |
+
+---
+
+## 📄 Lisensi
+
+Aplikasi Kantin Ida Farida dilisensikan di bawah lisensi [MIT License](LICENSE).
